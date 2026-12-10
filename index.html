@@ -2682,7 +2682,9 @@ h1 em,h2 em{font-style:normal;font-family:inherit;font-weight:inherit;color:inhe
   if(fabWa){
     fabWa.addEventListener('click', function(){
       track('whatsapp_fab', {});
-      window.open(waLink('Hai HOME CHOICE, saya nak tanya tentang kombo MOVON Space dan pilihan ansuran.'), '_blank', 'noopener');
+      var url = waLink('Hai HOME CHOICE, saya nak tanya tentang kombo MOVON Space dan pilihan ansuran.');
+      var w = window.open(url, '_blank');
+      if(!w){ window.location.href = url; }
     });
   }
 

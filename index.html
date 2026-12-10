@@ -1090,6 +1090,40 @@ h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:700;color:var
   *,*::before,*::after{transition-duration:.001s !important;animation-duration:.001s !important}
 }
 
+/* ===== V3 CONVERSION LAYER — deposit hook + posters + payment badges ===== */
+.hook-band{background:radial-gradient(640px 220px at 12% 0%,rgba(238,201,138,.22),transparent 70%),linear-gradient(115deg,#0a2d6f,#0e4fd0 58%,#0a3a9c);color:#fff;padding:16px 0;border-block:1px solid rgba(255,255,255,.08)}
+.hook-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+.hook-item{display:flex;align-items:center;gap:13px;padding:12px 26px;border-right:1px solid rgba(255,255,255,.16)}
+.hook-item:first-child{padding-left:0}
+.hook-item:last-child{border-right:0}
+.hook-icon{flex:0 0 auto;width:40px;height:40px;display:grid;place-items:center;border-radius:12px;background:rgba(255,255,255,.14);color:#ffd9a0}
+.hook-item strong{display:block;font-size:15.5px;line-height:1.2;font-weight:800}
+.hook-item strong em{color:#ffd9a0;font-style:normal;font-weight:800}
+.hook-item span{display:block;margin-top:3px;font-size:12px;line-height:1.4;color:#ccdbf0}
+.hook-foot{font-size:10.5px;color:#b9cde3;margin-top:10px;line-height:1.5}
+@media(max-width:900px){
+  .hook-grid{grid-template-columns:1fr}
+  .hook-item{border-right:0;border-bottom:1px solid rgba(255,255,255,.12);padding:12px 0}
+  .hook-item:first-child{padding-left:0}
+  .hook-item:last-child{border-bottom:0}
+}
+
+/* posters in product cards */
+.product-media--poster img{max-width:92%}
+
+/* payment badges — bigger, brand colours */
+.pay-row{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:28px;padding-top:24px;border-top:1px solid rgba(255,255,255,.13)}
+.pay-row h3{font-size:13px;color:#fff;letter-spacing:.06em;text-transform:uppercase;margin:0}
+.pay-chips{display:flex;flex-wrap:wrap;gap:9px}
+.pay-chips span{display:inline-flex;align-items:center;min-height:38px;padding:7px 16px;border-radius:11px;font-size:13.5px;font-weight:800;letter-spacing:.01em;box-shadow:0 8px 20px rgba(0,0,0,.18)}
+.pay-shopee{background:#ee4d2d;color:#fff}
+.pay-tng{background:#2059e6;color:#fff}
+.pay-card{background:#eef2f7;color:#0c1f2e}
+.pay-atome{background:#111820;color:#fff}
+.pay-grab{background:#00b14f;color:#fff}
+.pay-more{background:rgba(255,255,255,.08);color:#d7e3ee;border:1px dashed rgba(255,255,255,.34)}
+.pay-note{width:100%;font-size:11.5px;line-height:1.55;color:#aebfce;margin-top:2px}
+
 </style>
 </head>
 <body>
@@ -1154,6 +1188,26 @@ h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:700;color:var
           <span>Pelan 36–72 bulan</span>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="hook-band" aria-label="Kelebihan utama">
+    <div class="wrap">
+      <div class="hook-grid">
+        <div class="hook-item">
+          <span class="hook-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+          <div><strong>Deposit dari <em>RM1</em> sahaja*</strong><span>ikut poster produk terpilih</span></div>
+        </div>
+        <div class="hook-item">
+          <span class="hook-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 5 6v5c0 4.4 3 8 7 10 4-2 7-5.6 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <div><strong>Ada rekod CTOS/CCRIS?</strong><span>boleh cuba mohon juga — kelulusan tetap disemak</span></div>
+        </div>
+        <div class="hook-item">
+          <span class="hook-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.2A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 10h8M8 14h5"/></svg></span>
+          <div><strong>Semakan percuma</strong><span>tiada bayaran dibuat di halaman ni</span></div>
+        </div>
+      </div>
+      <p class="hook-foot">*Deposit dan kelayakan tertakluk semakan MOVON. "Boleh cuba mohon" bukan bermakna jaminan lulus — setiap permohonan dinilai individu.</p>
     </div>
   </section>
 
@@ -1357,11 +1411,9 @@ h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:700;color:var
       <div class="product-grid">
 
         <article class="product-card">
-          <div class="product-media">
+          <div class="product-media product-media--poster">
             <span class="product-num" aria-hidden="true">01</span>
-            <figure class="product-figure">
-              <img src="assets/img/product-coolmate.webp" alt="Peti sejuk Multi Door MOVON CoolMate 418L" width="279" height="640" loading="lazy" decoding="async">
-            </figure>
+            <img src="assets/img/poster-coolmate-418l.jpg" alt="Poster MOVON CoolMate 418L — ansuran bulanan" width="800" height="1200" loading="lazy" decoding="async">
           </div>
           <div class="product-body">
             <span class="product-tag">Peti sejuk Multi Door</span>
@@ -1396,11 +1448,9 @@ h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:700;color:var
         </article>
 
         <article class="product-card">
-          <div class="product-media">
+          <div class="product-media product-media--poster">
             <span class="product-num" aria-hidden="true">02</span>
-            <figure class="product-figure">
-              <img src="assets/img/product-chillmate.webp" alt="Peti sejuk Multi Door MOVON ChillMate+ 601L" width="334" height="640" loading="lazy" decoding="async">
-            </figure>
+            <img src="assets/img/poster-chillmate-601l.jpg" alt="Poster MOVON ChillMate+ 601L — ansuran bulanan" width="800" height="1200" loading="lazy" decoding="async">
           </div>
           <div class="product-body">
             <span class="product-tag">Peti sejuk Multi Door</span>
@@ -1435,11 +1485,9 @@ h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:700;color:var
         </article>
 
         <article class="product-card">
-          <div class="product-media">
+          <div class="product-media product-media--poster">
             <span class="product-num" aria-hidden="true">03</span>
-            <figure class="product-figure">
-              <img src="assets/img/product-washmate.webp" alt="Mesin basuh hadapan MOVON WashMate 9KG" width="464" height="640" loading="lazy" decoding="async">
-            </figure>
+            <img src="assets/img/poster-washmate-9kg.jpg" alt="Poster MOVON WashMate 9KG — ansuran bulanan" width="800" height="1200" loading="lazy" decoding="async">
           </div>
           <div class="product-body">
             <span class="product-tag">Mesin basuh hadapan</span>
@@ -1474,11 +1522,9 @@ h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:700;color:var
         </article>
 
         <article class="product-card">
-          <div class="product-media">
+          <div class="product-media product-media--poster">
             <span class="product-num" aria-hidden="true">04</span>
-            <figure class="product-figure">
-              <img src="assets/img/product-duomateplus.webp" alt="Washer-dryer MOVON DuoMate+ 10kg basuh / 7kg kering" width="461" height="640" loading="lazy" decoding="async">
-            </figure>
+            <img src="assets/img/poster-duomate-plus.jpg" alt="Poster MOVON DuoMate+ 10kg/7kg — ansuran bulanan" width="800" height="1200" loading="lazy" decoding="async">
           </div>
           <div class="product-body">
             <span class="product-tag">Washer-dryer 2-dalam-1</span>
@@ -1750,11 +1796,16 @@ h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:700;color:var
       </div>
 
       <div class="pay-row">
-        <h3>Pembayaran pada poster</h3>
+        <h3>Bayar ikut kemampuan</h3>
         <div class="pay-chips">
-          <span>ShopeePay</span><span>Kad Kredit</span><span>Atome</span><span>GrabPay</span><span>dan banyak lagi</span>
+          <span class="pay-shopee">ShopeePay</span>
+          <span class="pay-tng">Touch 'n Go</span>
+          <span class="pay-card">Kad Kredit</span>
+          <span class="pay-atome">Atome</span>
+          <span class="pay-grab">GrabPay</span>
+          <span class="pay-more">+ banyak lagi</span>
         </div>
-        <p class="pay-note">Ketersediaan kaedah bayaran disahkan semasa permohonan. Halaman ni tak proses sebarang bayaran.</p>
+        <p class="pay-note">Kaedah bayaran dipaparkan pada poster produk. Ketersediaan disahkan semasa permohonan — halaman ni tak proses sebarang bayaran.</p>
       </div>
     </div>
   </section>

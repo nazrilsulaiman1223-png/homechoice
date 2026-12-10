@@ -1132,6 +1132,90 @@ h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:700;color:var
   .product-media--poster img{position:static;width:100%;max-width:100%;height:auto;max-height:none;border-radius:10px}
 }
 
+/* ===== V6 DE-TEMPLATE — deliberate, not generic ===== */
+h1 em,h2 em{font-style:normal;font-family:inherit;font-weight:inherit;color:inherit;letter-spacing:inherit}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--ink-soft);font-size:12.5px;font-weight:650;letter-spacing:.02em;text-transform:none}
+.eyebrow::before{content:"";flex:0 0 auto;width:20px;height:2px;border-radius:2px;background:var(--gold)}
+.eyebrow--gold::before{background:currentColor}
+.hero-kicker{text-transform:none;letter-spacing:.04em;font-size:11px}
+.product-num{display:none}
+.empathy-item{grid-template-columns:1fr}
+.empathy-num{display:none}
+.testi-hint{font-weight:650;letter-spacing:0;text-transform:none}
+
+/* ===== V7 MOTION — one orchestrated entrance, no scattered reveals ===== */
+.js .reveal{opacity:1;transform:none;transition:none}
+@keyframes hcIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:no-preference){
+  .hero-copy{animation:hcIn .6s cubic-bezier(.22,.61,.21,1) both}
+  .hero-showcase{animation:hcIn .72s cubic-bezier(.22,.61,.21,1) .08s both}
+}
+
+/* ===== V8 CONCEPT B — MODERN LUXURY APPLIANCE ===== */
+:root{
+  --bg:#f5f6f7;
+  --surface:#ffffff;
+  --surface-2:#eef0f3;
+  --ink:#12212e;
+  --ink-soft:#33434f;
+  --muted:#5a6873;
+  --line:#e2e6eb;
+  --line-strong:#ccd4dc;
+  --navy:#0a2233;
+  --navy-2:#12384f;
+  --blue:#155b87;
+  --blue-dark:#0f4467;
+  --blue-soft:#e8f0f6;
+  --gold:#c8a25a;
+  --gold-2:#dfc088;
+  --gold-soft:#f1e6cf;
+}
+.section--tint{background:#eef1f4;border-block:1px solid var(--line)}
+.hero{background:radial-gradient(1100px 620px at 82% 8%,rgba(200,162,90,.20),transparent 60%),radial-gradient(900px 560px at 6% 90%,rgba(21,91,135,.30),transparent 64%),linear-gradient(145deg,#081e2c 0%,#0a2a3d 50%,#081e2c 100%)}
+.pick-band{background:radial-gradient(640px 340px at 92% 0%,rgba(223,192,136,.24),transparent 64%),radial-gradient(620px 360px at 0% 100%,rgba(4,22,44,.6),transparent 70%),linear-gradient(135deg,#0f4467,#155b87 60%,#0f3d5c)}
+.hook-band{background:radial-gradient(640px 220px at 12% 0%,rgba(223,192,136,.20),transparent 70%),linear-gradient(115deg,#0f4467,#155b87 58%,#0f3d5c)}
+.rent{background:radial-gradient(760px 400px at 88% 0%,rgba(21,91,135,.30),transparent 64%),radial-gradient(640px 360px at 0% 100%,rgba(200,162,90,.12),transparent 68%),linear-gradient(150deg,#081e2c,#0a2a3d 55%,#081e2c)}
+.final{background:radial-gradient(720px 420px at 50% 0%,rgba(21,91,135,.28),transparent 66%),radial-gradient(560px 360px at 50% 100%,rgba(200,162,90,.14),transparent 68%),linear-gradient(140deg,#081e2c,#0c2c40 60%,#081e2c)}
+.product-media--poster{background:radial-gradient(circle at 50% 42%,#ffffff 0%,#f3f5f7 70%,#e9edf1 100%)}
+.product-media--poster img{box-shadow:0 24px 50px rgba(12,33,50,.22)}
+.combo-media{background:linear-gradient(155deg,#eef1f4,#dfe5eb)}
+.combo--kompak .combo-media{background:linear-gradient(155deg,#f2f1ec,#e5e2d8)}
+.combo--lengkap .combo-media{background:linear-gradient(155deg,#e9eff4,#dbe4ec)}
+.trust-rail{background:linear-gradient(180deg,#ffffff,#f2f4f6)}
+
+
+/* V9 energy section + copy close + mobile hero */
+.combo-close{margin-top:28px;padding:22px 24px;border-radius:18px;background:linear-gradient(120deg,var(--navy),var(--navy-2));color:#fff;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.combo-close p{margin:0;font-size:16px;line-height:1.4;max-width:40ch}
+.combo-close p strong{display:block;font-size:18px}
+.combo-close .btn{flex:0 0 auto}
+.pick-close{margin-top:22px;font-size:14.5px;line-height:1.65;color:#d4e2f2;max-width:72ch}
+.energy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.energy-card{padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--shadow-sm)}
+.energy-card--hot{border-color:rgba(21,91,135,.32)}
+.energy-top b{display:block;font-size:16px;letter-spacing:-.01em}
+.energy-top span{display:block;font-size:12px;color:var(--muted);margin-top:2px}
+.energy-cost{margin-top:14px;display:flex;align-items:baseline;gap:6px}
+.energy-cost strong{font-size:36px;font-weight:800;letter-spacing:-.04em;line-height:1}
+.energy-cost span{font-size:13px;color:var(--muted);font-weight:650}
+.energy-meta{margin-top:6px;font-size:12.5px;color:var(--muted)}
+.energy-bar{margin-top:14px;height:8px;border-radius:6px;background:var(--surface-2);overflow:hidden}
+.energy-bar span{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,var(--blue),var(--blue-dark));transition:width 1.1s cubic-bezier(.22,.61,.21,1)}
+.energy-bar.is-in span{width:var(--w)}
+.energy-card small{display:block;margin-top:8px;font-size:11px;color:var(--muted)}
+.energy-save{margin-top:22px;display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;padding:26px;border-radius:20px;background:linear-gradient(120deg,var(--navy),var(--navy-2));color:#fff}
+.energy-save h3{font-size:20px;line-height:1.3;margin-top:8px;max-width:44ch}
+.energy-save p{margin-top:8px;font-size:13.5px;line-height:1.6;color:#c9d7e2;max-width:60ch}
+.energy-save .eyebrow{color:#dfc088}
+.energy-save .btn{white-space:nowrap}
+@media(max-width:860px){.energy-grid{grid-template-columns:1fr}.energy-save{grid-template-columns:1fr}}
+@media(max-width:640px){
+  .hero-poster{width:100%}
+  .hero-poster img{max-width:100%;width:100%;max-height:none}
+  .combo-close{flex-direction:column;align-items:flex-start}
+  .combo-close .btn{width:100%}
+}
+
 </style>
 
 <script type="application/ld+json">
@@ -1424,7 +1508,7 @@ h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:700;color:var
     <nav class="head-nav" aria-label="Navigasi utama">
       <a href="#kombo">Kombo</a>
       <a href="#produk">Produk</a>
-      <a href="#ruang">Ruang</a>
+      <a href="#jimat">Jimat</a>
       <a href="#cara-sewa">Cara sewa</a>
       <a href="#soalan">Soalan</a>
     </nav>
@@ -1440,8 +1524,8 @@ h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:700;color:var
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <span class="hero-kicker"><span class="dot" aria-hidden="true"></span> MOVON Space · Sewa bulanan</span>
-        <h1>Rumah nak rasa <em>lengkap</em>, tapi belum nak keluar duit besar?</h1>
-        <p class="hero-lede">Kami faham. Baru pindah, anak makin membesar, peti sejuk lama pulak buat hal. Sebab tu kami ringkaskan pilihan MOVON Space jadi dua kombo yang senang faham — tengok dulu bayaran bulanan, tempoh dan terma. Baru buat keputusan.</p>
+        <h1>Nak lengkapkan rumah, tapi bajet kena jaga?</h1>
+        <p class="hero-lede">Tak apa, kita faham. Ada banyak benda lain nak fikir setiap bulan. Tengok dulu pilihan peti sejuk dan laundry MOVON Space, bandingkan bayaran dan pilih ikut kemampuan.</p>
         <div class="hero-cta">
           <a class="btn" href="#kombo">Tengok dua kombo</a>
           <a class="btn btn--ghost" href="#produk">Saya nak satu produk</a>
@@ -1481,15 +1565,15 @@ h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:700;color:var
       <div class="hook-grid">
         <div class="hook-item">
           <span class="hook-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
-          <div><strong>Deposit dari <em>RM1</em> sahaja*</strong><span>ikut poster produk terpilih</span></div>
+          <div><strong>Deposit serendah <em>RM1</em> sahaja!</strong><span>Dapatkan pilihan deposit rendah untuk semua produk MOVON</span></div>
         </div>
         <div class="hook-item">
           <span class="hook-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3 5 6v5c0 4.4 3 8 7 10 4-2 7-5.6 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span>
-          <div><strong>Ada rekod CTOS/CCRIS?</strong><span>boleh cuba mohon juga — kelulusan tetap disemak</span></div>
+          <div><strong>Ada rekod CTOS atau CCRIS?</strong><span>Anda masih boleh membuat permohonan.</span></div>
         </div>
         <div class="hook-item">
           <span class="hook-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.5 8.5 0 0 1-12.6 7.4L3 21l2.1-5.2A8.5 8.5 0 1 1 21 11.5Z"/><path d="M8 10h8M8 14h5"/></svg></span>
-          <div><strong>Semakan percuma</strong><span>tiada bayaran dibuat di halaman ni</span></div>
+          <div><strong>Tiada sebarang bayaran untuk permohonan!</strong><span>Tiada bayaran dikenakan untuk bertanya dan menyemak pilihan produk di halaman HOME CHOICE ini.</span></div>
         </div>
       </div>
       <p class="hook-foot">*Deposit dan kelayakan tertakluk semakan MOVON. "Boleh cuba mohon" bukan bermakna jaminan lulus — setiap permohonan dinilai individu.</p>
@@ -1521,8 +1605,8 @@ h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:700;color:var
     <div class="wrap empathy-layout">
       <div class="empathy-intro">
         <span class="eyebrow">Bunyi familiar?</span>
-        <h2 id="empathyTitle">Bukan senang nak buat rumah rasa “cukup”.</h2>
-        <p>Kadang-kadang bukan sebab tak nak beli. Cuma masa tu banyak benda nak settle serentak. Ni tiga situasi yang selalu kami dengar.</p>
+        <h2 id="empathyTitle">Bukan mudah nak buat rumah rasa serba cukup.</h2>
+        <p>Kadang-kadang bukan tak nak beli. Cuma ada banyak benda lain yang perlu diselesaikan terlebih dahulu. Ini tiga situasi yang mungkin pernah berlaku dalam rumah kita.</p>
         <a class="empathy-link" href="#kombo">Tengok pilihan yang ada <span aria-hidden="true">↓</span></a>
       </div>
       <div class="empathy-list">
@@ -1530,28 +1614,28 @@ h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:700;color:var
           <span class="empathy-num" aria-hidden="true">01</span>
           <div>
             <h3>Baru pindah, barang belum lengkap</h3>
-            <p>Peti sejuk dan mesin basuh selalu jadi yang paling akhir. Bukan sebab lupa, tapi duit dah habis pada benda lain.</p>
+            <p>Peti sejuk dan mesin basuh selalunya antara barang yang terpaksa ditangguhkan dulu. Bukan sebab tak perlu, tapi bajet dah banyak digunakan untuk keperluan lain.</p>
           </div>
         </article>
         <article class="empathy-item">
           <span class="empathy-num" aria-hidden="true">02</span>
           <div>
             <h3>Baju makin banyak, ruang makin sempit</h3>
-            <p>Bila ahli rumah bertambah, kapasiti peti sejuk dan kekerapan basuh pun berubah. Saiz yang cukup bulan lepas mungkin tak cukup bulan depan.</p>
+            <p>Bila ahli keluarga bertambah, keperluan rumah pun berubah. Peti sejuk yang dulu cukup mungkin dah tak mampu menampung keperluan sekarang. Baju pula makin banyak, kerja membasuh pun makin kerap.</p>
           </div>
         </article>
         <article class="empathy-item">
           <span class="empathy-num" aria-hidden="true">03</span>
           <div>
             <h3>Barang lama mula buat hal</h3>
-            <p>Peti sejuk tak sejuk, mesin bunyi kuat. Nak baiki atau ganti? Dua-dua kena fikir. Yang penting, jangan buat keputusan tergesa-gesa.</p>
+            <p>Peti sejuk dah kurang sejuk, mesin basuh pula mula berbunyi kuat. Nak baiki atau ganti? Kedua-duanya perlukan pertimbangan. Yang penting, jangan terburu-buru membuat keputusan.</p>
           </div>
         </article>
       </div>
     </div>
     <div class="wrap">
       <blockquote class="empathy-quote">
-        <p>Yang penting bukan yang paling murah. Yang penting sesuai dengan ruang rumah dan kemampuan bulanan.</p>
+        <p>Rumah yang selesa tak semestinya perlu dilengkapkan sekaligus. Mulakan dengan apa yang paling diperlukan, ikut kemampuan sendiri.</p>
         <span>HOME CHOICE</span>
       </blockquote>
     </div>
@@ -1561,8 +1645,8 @@ h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:700;color:var
     <div class="wrap">
       <div class="section-head">
         <span class="eyebrow">Dua kombo utama</span>
-        <h2>Pilih ikut ruang, bukan ikut iklan.</h2>
-        <p>Kami tak bagi senarai panjang. Dua kombo je, cukup untuk kebanyakan rumah. Setiap satu ada peti sejuk MOVON Space dan penyelesaian laundry.</p>
+        <h2>Lengkapkan keperluan rumah, tanpa membebankan bajet.</h2>
+        <p>Tak perlu pening fikir nak beli peti sejuk dan mesin basuh secara berasingan. Dengan dua kombo utama HOME CHOICE, anda boleh dapatkan peti sejuk MOVON Space bersama penyelesaian laundry dalam satu pakej. Lebih mudah urus keperluan rumah, lebih mudah rancang perbelanjaan bulanan.</p>
       </div>
 
       <div class="combo-grid">
@@ -1662,6 +1746,10 @@ h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:700;color:var
           </div>
         </article>
       </div>
+      <div class="combo-close">
+        <p><strong>Rumah lebih lengkap. Urusan harian lebih mudah. Bajet pun lebih terancang.</strong></p>
+        <a class="btn open-registration" href="#daftar" data-product="Kombo HOME CHOICE — mula hari ini">Jom dapatkan kombo HOME CHOICE anda hari ini</a>
+      </div>
       <p class="section-note">Angka ni pelan bulanan setiap produk pada poster 60 bulan. Bukan harga pakej. Jumlah kombo, stok dan terma team sahkan sebelum apa-apa bayaran. *Tertakluk terma.</p>
     </div>
   </section>
@@ -1669,20 +1757,23 @@ h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:700;color:var
   <section class="pick-band" id="semak" aria-labelledby="pickTitle">
     <div class="wrap pick-layout">
       <div class="pick-copy">
-        <span class="eyebrow">Tak tahu nak pilih mana?</span>
-        <h2 id="pickTitle">Jawab tiga soalan ni dulu.</h2>
-        <p>Tak payah buat quiz. Cuma tanya diri sendiri — nanti senang nak pilih.</p>
+        <span class="eyebrow">Nak pastikan kombo mana paling sesuai?</span>
+        <h2 id="pickTitle">Semak tiga perkara sebelum buat keputusan.</h2>
+        <p>Tak perlu pening membandingkan terlalu banyak pilihan. Cukup kenal pasti keperluan rumah anda supaya tak tersalah beli.</p>
         <div class="pick-actions">
           <button class="btn btn--light open-registration" type="button" data-product="Bantuan pilih kombo">Semak dengan team</button>
-          <a class="btn btn--ghost" href="#ruang">Tengok ukuran ruang</a>
+          <a class="btn btn--ghost" href="#jimat">Lihat jimat elektrik</a>
           <p class="pick-note">Semakan bukan jaminan lulus. Tiada bayaran dibuat di halaman ni.</p>
         </div>
       </div>
       <ol class="pick-list">
-        <li><span aria-hidden="true">01</span><div><h3>Berapa orang duduk rumah?</h3><p>2–3 orang biasanya cukup dengan Kombo Kompak. 4 orang ke atas, Kombo Kapasiti Besar lebih lega.</p></div></li>
-        <li><span aria-hidden="true">02</span><div><h3>Berapa kerap basuh?</h3><p>Kalau hari-hari ada cucian dan tak ada tempat jemur, washer-dryer lagi praktikal.</p></div></li>
-        <li><span aria-hidden="true">03</span><div><h3>Ruang laundry macam mana?</h3><p>Ukur dulu. Kalau ruang sempit, pilih satu unit 2-dalam-1 atau susun mesin secara bertindan.</p></div></li>
+        <li><span aria-hidden="true">01</span><div><h3>Berapa orang tinggal di rumah?</h3><p>Untuk 2–3 orang, Kombo Kompak mungkin sudah mencukupi. Jika 4 orang atau lebih, Kombo Kapasiti Besar memberikan lebih ruang untuk kegunaan seisi keluarga.</p></div></li>
+        <li><span aria-hidden="true">02</span><div><h3>Berapa kerap anda membasuh pakaian?</h3><p>Kalau hampir setiap hari ada cucian, washer-dryer boleh memudahkan rutin harian, terutama jika ruang untuk menjemur pakaian terhad.</p></div></li>
+        <li><span aria-hidden="true">03</span><div><h3>Berapa besar ruang laundry anda?</h3><p>Pastikan ukuran ruang tersedia sebelum membeli. Jika ruang terhad, mesin 2-dalam-1 atau susunan bertindan boleh membantu menjimatkan ruang.</p></div></li>
       </ol>
+    </div>
+    <div class="wrap pick-close">
+      <p>Dah tahu apa yang rumah anda perlukan? Jangan tunggu sampai barang lama rosak atau urusan harian makin susah. Semak dengan team HOME CHOICE dan dapatkan bantuan untuk padankan kombo yang sesuai dengan rumah serta bajet anda.</p>
     </div>
   </section>
 
@@ -1885,74 +1976,45 @@ h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:700;color:var
     </div>
   </section>
 
-  <section class="section space" id="ruang" aria-labelledby="spaceTitle">
+    <section class="section" id="jimat" aria-labelledby="jimatTitle">
     <div class="wrap">
-      <div class="space-grid">
-        <div class="space-copy">
-          <span class="eyebrow">Ukur dulu, baru pilih</span>
-          <h2 id="spaceTitle">Cantik dalam gambar, kena muat dalam rumah.</h2>
-          <p>Sebelum pilih, ambil pita ukur. Ukur ruang, pintu, lif dan laluan tangga. Sikit kerja awal, elak pening kemudian.</p>
-          <ul class="check-list">
-            <li>Ukur lebar, dalam dan tinggi ruang.</li>
-            <li>Tinggalkan ruang belakang untuk plug dan pengudaraan.</li>
-            <li>Ukur pintu, lif dan tangga — bukan setakat ruang kosong.</li>
-            <li>Pastikan lantai rata dan ada plug point berdekatan.</li>
-            <li>Untuk mesin basuh, semak saliran air dan paip masuk.</li>
-            <li>Kalau duduk tingkat atas, beritahu team awal.</li>
-          </ul>
-          <p class="space-tip"><strong>Tips:</strong> ChillMate+ perlukan 10mm ruang sisi &amp; atas dan 50mm di belakang. Jangan sumbat rapat sampai pintu susah nak buka.</p>
-        </div>
-        <div class="space-cards">
-          <article class="size-card">
-            <div class="size-viz" aria-hidden="true">
-              <span class="size-box" style="--w:52%;--h:68%"></span>
-              <span class="size-w">753mm</span>
-              <span class="size-h">1818mm</span>
-            </div>
-            <b>CoolMate 418L</b>
-            <strong>753 × 658 × 1818 mm</strong>
-            <small>W × D × H · ukuran penuh buku produk</small>
-          </article>
-          <article class="size-card">
-            <div class="size-viz" aria-hidden="true">
-              <span class="size-box" style="--w:60%;--h:70%"></span>
-              <span class="size-w">905mm</span>
-              <span class="size-h">1775mm</span>
-            </div>
-            <b>ChillMate+ 601L</b>
-            <strong>905 × 730 × 1775 mm</strong>
-            <small>W × D × H · ruang belakang 50mm</small>
-          </article>
-          <article class="size-card">
-            <div class="size-viz" aria-hidden="true">
-              <span class="size-box" style="--w:66%;--h:72%"></span>
-              <span class="size-w">595mm</span>
-              <span class="size-h">850mm</span>
-            </div>
-            <b>WashMate 9KG</b>
-            <strong>595 × 600 × 850 mm</strong>
-            <small>W × D × H · muatan 9kg</small>
-          </article>
-          <article class="size-card">
-            <div class="size-viz" aria-hidden="true">
-              <span class="size-box" style="--w:64%;--h:70%"></span>
-              <span class="size-w">600mm</span>
-              <span class="size-h">847mm</span>
-            </div>
-            <b>DuoMate+ 10.7</b>
-            <strong>600 × 570 × 847 mm</strong>
-            <small>W × D × H · drum 530mm / 64L</small>
-          </article>
-        </div>
+      <div class="section-head">
+        <span class="eyebrow">Jimat elektrik</span>
+        <h2 id="jimatTitle">Ansuran rendah, bil elektrik pun rendah.</h2>
+        <p>Teknologi inverter MOVON bukan setakat sejuk — ia jimat tenaga. Ini anggaran kos elektrik bulanan ikut spesifikasi produk dan kadar RM0.40/kWh.</p>
       </div>
-
-      <div class="install-strip" role="group" aria-label="Servis dan pemasangan">
-        <div><strong>Servis bulan ke-30 &amp; 60*</strong><span>Juruteknik MOVON datang untuk servis berjadual.</span></div>
-        <div><strong>Pindah rumah?</strong><span>Pindah unit sekali percuma untuk pelanggan sewa, ikut terma.</span></div>
-        <div><strong>Tangga tanpa lif</strong><span>Caj RM50/tingkat bermula tingkat 2, dimaklumkan awal.</span></div>
-        <div><strong>Ukur dulu</strong><span>Pastikan pintu, lif dan ruang mencukupi sebelum pasang.</span></div>
+      <div class="energy-grid">
+        <article class="energy-card">
+          <div class="energy-top"><b>CoolMate 418L</b><span>Peti sejuk Multi Door</span></div>
+          <div class="energy-cost"><strong>RM14</strong><span>/bulan</span></div>
+          <div class="energy-meta">1.17 kWh/hari · ≈ 35 kWh/bulan</div>
+          <div class="energy-bar"><span style="--w:80%"></span></div>
+          <small>Anggaran operasi 24 jam</small>
+        </article>
+        <article class="energy-card energy-card--hot">
+          <div class="energy-top"><b>ChillMate+ 601L</b><span>Peti sejuk Multi Door</span></div>
+          <div class="energy-cost"><strong>RM18</strong><span>/bulan</span></div>
+          <div class="energy-meta">528 kWh/tahun · ≈ 44 kWh/bulan</div>
+          <div class="energy-bar"><span style="--w:92%"></span></div>
+          <small>Anggaran operasi 24 jam</small>
+        </article>
+        <article class="energy-card">
+          <div class="energy-top"><b>WashMate 9KG</b><span>Mesin basuh hadapan</span></div>
+          <div class="energy-cost"><strong>RM6</strong><span>/bulan</span></div>
+          <div class="energy-meta">0.47 kWh/kitaran · ≈ 14 kWh/bulan</div>
+          <div class="energy-bar"><span style="--w:32%"></span></div>
+          <small>Anggaran 1 kitaran sehari</small>
+        </article>
       </div>
-      <p class="section-note">Ukuran penuh ni daripada buku produk MOVON 2026. Poster guna angka bulat, jadi mungkin nampak sikit beza. Sahkan dengan team sebelum pasang. *Tertakluk terma servis.</p>
+      <aside class="energy-save">
+        <div>
+          <span class="eyebrow">Bandingkan dengan peti sejuk lama</span>
+          <h3>Peti sejuk inverter lazimnya jimat 30–50% tenaga berbanding bukan inverter.</h3>
+          <p>Kalau bil peti sejuk lama anda sekitar RM28/bulan, tukar ke CoolMate 418L boleh turun ke lebih kurang RM14/bulan — jimat sekitar RM14 sebulan atau RM168 setahun.</p>
+        </div>
+        <a class="btn btn--light open-registration" href="#daftar" data-product="Jimat elektrik — semak produk">Semak pilihan jimat elektrik</a>
+      </aside>
+      <p class="section-note">Anggaran guna kadar RM0.40/kWh (gabungan tarif TNB domestik). Penggunaan sebenar ikut cara guna, kadar elektrik semasa dan kekerapan. "Peti sejuk lama RM28/bulan" ialah ilustrasi anggaran, bukan angka spesifikasi.</p>
     </div>
   </section>
 
@@ -2138,7 +2200,7 @@ h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:700;color:var
           <figcaption>Pemasangan aircond<span>Kerja siap</span></figcaption>
         </figure>
       </div>
-      <span class="testi-hint" aria-hidden="true">Leret untuk lihat lagi →</span>
+      <span class="testi-hint" aria-hidden="true">Leret untuk lihat lagi</span>
       <p class="testi-note">Gambar dikongsi oleh pelanggan. Nama dan nombor telefon telah dipotong untuk privasi.</p>
       <div class="testi-cta">
         <button class="btn open-registration" type="button" data-product="Testimoni — nak mula">Saya pun nak mula</button>
@@ -2255,7 +2317,7 @@ h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:700;color:var
           <a href="#kombo">Dua kombo</a>
           <a href="#semak">Semak pilihan</a>
           <a href="#produk">Satu produk</a>
-          <a href="#ruang">Ruang &amp; pemasangan</a>
+          <a href="#jimat">Jimat elektrik</a>
           <a href="#bandingkan">Butiran teknikal</a>
           <a href="#cara-sewa">Cara sewa</a>
           <a href="#testimoni">Testimoni</a>
@@ -2684,7 +2746,7 @@ h1 em,h2 em{font-family:var(--serif);font-style:italic;font-weight:700;color:var
 /* V2 polish — reveal on scroll + header state (self-contained, no deps) */
 (function () {
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var sel = '.section-head,.hero-copy,.hero-showcase,.combo,.product-card,.empathy-item,.empathy-quote,.trust-item,.size-card,.timeline-step,.service-card,.faq details,.testi,.pick-list li';
+  var sel = '.section-head,.hero-copy,.hero-showcase,.combo,.product-card,.empathy-item,.empathy-quote,.trust-item,.size-card,.timeline-step,.service-card,.faq details,.testi,.pick-list li,.energy-bar';
   var els = Array.prototype.slice.call(document.querySelectorAll(sel));
 
   if (reduce) {

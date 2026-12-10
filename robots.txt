@@ -1,0 +1,12 @@
+# HOME CHOICE — robots.txt
+# https://movonhomechoice.my/
+
+User-agent: *
+Allow: /
+
+# Tiada halaman pentadbiran/CRM di repo awam ini.
+# (Jika folder QA/backup pernah di-push, elak ia diindeks.)
+Disallow: /qa/
+Disallow: /_backup/
+
+Sitemap: https://movonhomechoice.my/sitemap.xml

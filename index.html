@@ -1216,6 +1216,17 @@ h1 em,h2 em{font-style:normal;font-family:inherit;font-weight:inherit;color:inhe
   .combo-close .btn{width:100%}
 }
 
+
+/* V10 video showcase */
+.video-showcase{background:linear-gradient(180deg,var(--surface),var(--surface-2));padding:clamp(48px,6vw,72px) 0}
+.video-frame{position:relative;max-width:340px;margin:26px auto 0;aspect-ratio:9/16;border-radius:26px;overflow:hidden;box-shadow:0 30px 70px rgba(12,33,50,.28);border:1px solid rgba(255,255,255,.5);background:var(--navy)}
+.video-frame video{width:100%;height:100%;object-fit:cover;display:block}
+.video-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:68px;height:68px;border-radius:50%;border:none;background:rgba(255,255,255,.94);color:var(--navy);cursor:pointer;box-shadow:0 12px 32px rgba(0,0,0,.32);transition:transform .2s var(--ease),opacity .2s;padding-left:5px}
+.video-play:hover{transform:translate(-50%,-50%) scale(1.06)}
+.video-play.is-hidden{opacity:0;pointer-events:none}
+.video-play svg{fill:currentColor}
+@media(min-width:768px){.video-frame{max-width:380px}.video-play{display:none}}
+
 </style>
 
 <script type="application/ld+json">
@@ -1560,7 +1571,23 @@ h1 em,h2 em{font-style:normal;font-family:inherit;font-weight:inherit;color:inhe
     </div>
   </section>
 
-  <section class="hook-band" aria-label="Kelebihan utama">
+    <section class="video-showcase" aria-labelledby="videoTitle">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Lihat sendiri</span>
+        <h2 id="videoTitle">MOVON dalam aksi.</h2>
+        <p>Video sebenar produk MOVON Space — tengok sendiri macam mana ia memudahkan urusan harian di rumah.</p>
+      </div>
+      <figure class="video-frame">
+        <video id="movonVideo" poster="assets/video/showcase-poster.jpg" muted loop playsinline preload="none" width="480" height="854" aria-label="Video showcase produk MOVON Space"></video>
+        <button class="video-play" id="videoPlay" type="button" aria-label="Mainkan video">
+          <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8 5.14v13.72a1 1 0 0 0 1.52.86l11-6.86a1 1 0 0 0 0-1.72l-11-6.86A1 1 0 0 0 8 5.14Z"/></svg>
+        </button>
+      </figure>
+    </div>
+  </section>
+
+<section class="hook-band" aria-label="Kelebihan utama">
     <div class="wrap">
       <div class="hook-grid">
         <div class="hook-item">
@@ -2782,6 +2809,26 @@ h1 em,h2 em{font-style:normal;font-family:inherit;font-weight:inherit;color:inhe
 })();
 </script>
 
+<script>
+/* V10 video showcase — desktop autoplay, mobile tap-to-play (light) */
+(function(){
+  var v = document.getElementById('movonVideo');
+  var btn = document.getElementById('videoPlay');
+  if(!v) return;
+  var SRC = 'assets/video/showcase.mp4';
+  var allowLoop = window.matchMedia('(min-width:768px)').matches && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function load(){ if(!v.getAttribute('src')){ v.src = SRC; v.load(); } }
+  function play(){ load(); var p = v.play(); if(p && p.catch) p.catch(function(){}); if(btn) btn.classList.add('is-hidden'); }
+  if(allowLoop){
+    if('IntersectionObserver' in window){
+      var io = new IntersectionObserver(function(en){ en.forEach(function(x){ if(x.isIntersecting){ play(); io.disconnect(); } }); }, {rootMargin:'300px'});
+      io.observe(v);
+    } else { play(); }
+  } else if(btn){
+    btn.addEventListener('click', play);
+  }
+})();
+</script>
 </body>
 </html>
 
